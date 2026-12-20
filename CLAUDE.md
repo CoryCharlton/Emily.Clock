@@ -2,12 +2,6 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Commit Guidelines
-
-- Do not include `Co-Authored-By` or any AI attribution in commit messages.
-- When staging for a commit, use `git add -A` but flag any changes that appear
-  unrelated to the current task and ask whether to include them.
-
 ## Project Overview
 
 Emily.Clock is a .NET nanoFramework embedded application for a networked nightlight clock running on a LILYGO TTGO T4 V1.3 ESP32 device. It features a 2.4-inch 320x240 display, WS2812B RGB LED strip, and WiFi connectivity.
@@ -54,14 +48,6 @@ The solution has three projects under `device/`:
 - Display: SPI (MISO=12, MOSI=23, CLK=18, CS=27, DC=32, RST=5, BL=4)
 - LED strip: WS2812B, 47 LEDs on pin 19; index 0 = Moon LED, index 1 = Sun LED
 
-## Language Constraints
-
-nanoFramework does **not** support generics. Use non-generic collections and patterns instead.
-
-## Adding New Files
-
-`.nfproj` files use old-style MSBuild format and do **not** auto-include source files. Every new `.cs` file must be manually added as a `<Compile Include="..." />` entry in the corresponding `.nfproj`.
-
 ## Code Style
 
 Within each C# file, order members as: fields, constructors, properties, methods — with each group alphabetized.
@@ -77,6 +63,5 @@ Use `switch` expressions (`x switch { ... }`) instead of `switch` statements whe
 ## Unit Tests
 
 Uses `nanoFramework.TestFramework`. Follow these conventions:
-- Use `Assert.AreEqual` not `Assert.Equal` (the latter is obsolete)
 - Do not add "Arrange / Act / Assert" comments in tests
 - Mock implementations are in `Emily.Clock.UnitTests/Mocks/`
